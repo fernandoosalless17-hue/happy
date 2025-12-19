@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surpresa ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Telas */
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.5s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Balão */
+.balloon {
+  width: 140px;
+  height: 180px;
+  background: red;
+  border-radius: 50% 50% 45% 45%;
+  position: relative;
+  cursor: pointer;
+  animation: float 2s ease-in-out infinite;
+}
+
+.balloon::after {
+  content: "";
+  width: 2px;
+  height: 60px;
+  background: #555;
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* Explosão */
+.pop {
+  animation: pop 0.3s ease forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Texto */
+.message {
+  font-size: 2.5rem;
+  color: #fff;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Pennywise */
+.character {
+  width: 220px;
+  animation: zoomIn 0.6s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.text-love {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  color: #fff;
+  text-align: center;
+  max-width: 90%;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA 1 -->
+<div class="screen" id="screen1">
+  <div class="balloon" id="balloon"></div>
+  <p style="margin-top:20px;color:white;">Toque no balão 🎈</p>
+</div>
+
+<!-- TELA 2 -->
+<div class="screen hidden" id="screen2">
+  <div class="message">🎉 Parabéns! 🎉</div>
+</div>
+
+<!-- TELA 3 -->
+<div class="screen hidden" id="screen3">
+  <img src="penywise.png" class="character" alt="Pennywise chibi">
+  <div class="text-love">
+    Feliz aniversário, meu amor ❤️<br>
+    Eu te amo mais do que tudo!<br>
+    Obrigado por existir 🥰
+  </div>
+</div>
+
+<script>
+const balloon = document.getElementById("balloon");
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+const screen3 = document.get
